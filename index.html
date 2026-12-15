@@ -352,6 +352,27 @@
     .sheet h3 { margin-top: 12px; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
+
+  .result { margin: 22px 0 8px; border: 2px solid var(--pink); background: var(--pink-light); border-radius: 16px; padding: 16px 16px 14px; text-align: center; }
+  .result .r-label { margin: 0; font-size: 13px; letter-spacing: .15em; color: var(--pink-dark); font-weight: bold; }
+  .result .r-count { margin: 4px 0 0; font-size: 15px; }
+  .result .r-count b { font-size: 30px; color: var(--pink-dark); }
+  .result .r-type { margin: 6px 0 0; font-size: 20px; font-weight: bold; }
+  .result .r-type.empty { font-size: 14px; font-weight: normal; color: #8a7a70; }
+  .result .r-msg { margin: 8px 0 0; font-size: 14.5px; line-height: 1.8; text-align: left; }
+  .result .r-msg:empty { display: none; }
+  @media print {
+    .result { display: none; }
+    .program { padding: 10px 14px !important; margin: 10px 0 !important; }
+    .program .ic-lg { display: none; }
+    .program p { margin: 4px 0 !important; font-size: 12.5px; }
+    .reasons { gap: 6px !important; margin: 8px 0 !important; }
+    .words { margin: 8px 0 !important; padding: 8px !important; }
+    .words p { margin: 0 !important; font-size: 12.5px; }
+    .author img { width: 44px; height: 44px; }
+    .tier { padding: 6px 10px; font-size: 12px; line-height: 1.5; }
+    .checklist li { padding-top: 2px; padding-bottom: 2px; }
+  }
 </style>
 </head>
 <body>
@@ -457,7 +478,7 @@
 <section class="sheet cover">
   <svg class="sprig"><use href="#ic-sprig"/></svg>
   <h1><small>毎日口にするもの、自分で選ぼう</small>今日からできる<br>身体の見直しガイド</h1>
-  <p class="sub">チェックリスト＋はじめての1日ファスティング</p>
+  <p class="sub">チェックリスト＋1日ファスティングのすすめ</p>
   <div class="cover-pics" style="display:flex;justify-content:center;gap:18px;margin:4px 0 8px">
     <svg style="width:54px;height:54px"><use href="#ic-water"/></svg>
     <svg style="width:54px;height:54px"><use href="#ic-soup"/></svg>
@@ -467,7 +488,7 @@
     <p>このガイドを受け取ってくださって、ありがとうございます。</p>
     <p>毎日口にする水や食べ物。<br>いつも当たり前にあるものだからこそ、ふだんはあまり考えることがありません。</p>
     <p>でも、何を口にするかは、自分で選ぶことができます。<br>身体は、食べたものでつくられるからです。</p>
-    <p>このガイドは、「選ぶ力」を毎日の暮らしの中で少しずつ育てるためのものです。<br>できるところから、ひとつずつ試してみてくださいね。</p>
+    <p>まずは、次のページのチェックリストで、今の自分を知ることから始めてみてくださいね。</p>
   </div>
   <div class="author">
     <img src="profile.jpg" alt="やすむらひろみ">
@@ -475,9 +496,9 @@
   </div>
 </section>
 
-<!-- 2ページ目：チェックリスト -->
+<!-- 2ページ目：チェックリストと結果 -->
 <section class="sheet" id="check">
-  <span class="pageno">2 / 8</span>
+  <span class="pageno">2 / 3</span>
   <svg class="corner"><use href="#ic-leaf"/></svg>
   <p class="kicker">まずは知ることから</p>
   <h2>毎日の「口にするもの」<br><span class="em">見直しチェックリスト</span></h2>
@@ -506,223 +527,75 @@
     <li><label><input type="checkbox">胃腸を休める日を、意識してつくったことがある</label></li>
   </ul>
 
-  <p class="count">☑の数　<b id="checkCount">0</b> / 11</p>
+  <!-- 結果（スマホでは☑に合わせて変わる） -->
+  <div class="result screen-only" id="result">
+    <p class="r-label">あなたの結果</p>
+    <p class="r-count">☑の数　<b id="checkCount">0</b> / 11</p>
+    <p class="r-type" id="rType">☑をつけると、ここに結果が出ます</p>
+    <p class="r-msg" id="rMsg"></p>
+  </div>
 
   <h3><svg class="ic"><use href="#ic-heart"/></svg>☑の数でわかる、今のあなた</h3>
   <div class="diag">
-    <div class="tier" data-min="9" data-max="11">
+    <div class="tier" data-min="9" data-max="11" data-type="選べている人">
       <div class="tag">9〜11個</div>
-      <div><b>選べている人</b>ふだんから、口にするものを自分で選べています。次は「足す」より「休ませる」をプラスすると、身体の変化をもっと感じられます。</div>
+      <div><b>選べている人</b><span class="msg">ふだんから、口にするものを自分で選べています。次は「足す」より「休ませる」をプラスすると、身体の変化をもっと感じられます。</span></div>
     </div>
-    <div class="tier" data-min="5" data-max="8">
+    <div class="tier" data-min="5" data-max="8" data-type="あと一歩の人">
       <div class="tag">5〜8個</div>
-      <div><b>あと一歩の人</b>気をつけていることは、たくさんあります。☑がつかなかった項目を、ひとつだけ選んで今週やってみましょう。</div>
+      <div><b>あと一歩の人</b><span class="msg">気をつけていることは、たくさんあります。☑がつかなかった項目を、ひとつだけ選んで今週やってみましょう。</span></div>
     </div>
-    <div class="tier" data-min="0" data-max="4">
+    <div class="tier" data-min="0" data-max="4" data-type="これから伸びる人">
       <div class="tag">0〜4個</div>
-      <div><b>これから伸びる人</b>伸びしろがいちばん大きいのが、あなたです。まずは1日だけ、胃腸を休める日をつくってみてください。身体からのサインに気づけるようになります。</div>
+      <div><b>これから伸びる人</b><span class="msg">伸びしろがいちばん大きいのが、あなたです。まずは1日だけ、胃腸を休める日をつくってみてください。身体からのサインに気づけるようになります。</span></div>
     </div>
   </div>
   <a class="btn line screen-only" id="sendResult" href="https://line.me/R/oaMessage/@689jvflb/">結果をLINEで送る</a>
   <p class="center small screen-only">送ってくださった方には、ひとりずつお返事します。</p>
-
-  <div class="box">
-    <p>「胃腸を休める日」に☑がつかなかった方へ。<br>次のページで、いちばん手軽な方法をご紹介します。</p>
-  </div>
 </section>
 
-<!-- 3ページ目：なぜ入れない日 -->
+<!-- 3ページ目：1日ファスティングのすすめと講座 -->
 <section class="sheet">
-  <span class="pageno">3 / 8</span>
+  <span class="pageno">3 / 3</span>
   <svg class="corner"><use href="#ic-rest"/></svg>
   <p class="kicker">足すより、まず休ませる</p>
-  <h2>なぜ「入れない日」をつくるの？<br><span class="em">1日ファスティングをおすすめする理由</span></h2>
+  <h2>1日だけでも、<br><span class="em">胃腸を休めてみませんか？</span></h2>
   <p>「身体にいいものを足す」ことは、多くの人がやっています。<br>でも、毎日休まず働いている胃腸を「休ませる」ことは、意外とやっていません。</p>
   <div class="compare">
     <div class="add"><b>足す</b>サプリ・健康食品<br>「身体にいいもの」を<br>プラスする</div>
     <div class="rest"><b>休ませる</b>1日だけ<br>「入れない日」をつくって<br>胃腸を休める</div>
   </div>
-  <p class="small center" style="margin-bottom:14px">多くの人がやっているのは左。右は、意外とやっていません。</p>
-  <p>身体は食べたものでつくられます。だからこそ、ときどき「入れない日」をつくって、自分の身体と向き合う時間を持ってほしいのです。</p>
+  <p class="small center" style="margin-bottom:14px">いきなり何日もやる必要はありません。まずは1日だけで大丈夫です。</p>
 
   <h3>1日ファスティングで、気づけること</h3>
   <div class="reasons">
     <div class="reason"><svg class="pic"><use href="#ic-rest"/></svg><span class="num">1</span><b>胃腸が休まる</b>
-      <p>朝起きたときの身体の重さや、お腹の張りのちがいに気づく方が多いです。</p></div>
+      <p>朝の身体の重さや、お腹の張りのちがいに気づく方が多いです。</p></div>
     <div class="reason"><svg class="pic"><use href="#ic-soup"/></svg><span class="num">2</span><b>味覚がリセットされる</b>
-      <p>次の日のお味噌汁やごはんが、びっくりするほどおいしく感じられます。濃い味や甘いものへの欲が落ち着くきっかけになります。</p></div>
+      <p>次の日のお味噌汁が、びっくりするほどおいしく感じられます。</p></div>
     <div class="reason"><svg class="pic"><use href="#ic-clock"/></svg><span class="num">3</span><b>「ニセモノの空腹」に気づく</b>
-      <p>お腹がすいたと思っても、実は「時間だから」「口さみしいから」だった。そんな自分の食べぐせが見えてきます。</p></div>
+      <p>「時間だから」「口さみしいから」食べていた自分に気づけます。</p></div>
     <div class="reason"><svg class="pic"><use href="#ic-heart"/></svg><span class="num">4</span><b>「自分で選べる」自信がつく</b>
-      <p>1日食べなくても大丈夫だった。その経験が、何をどれだけ食べるかを自分で決める力になります。</p></div>
+      <p>1日食べなくても大丈夫だった。その経験が、食べ方を自分で決める力になります。</p></div>
   </div>
-
-  <p class="center" style="margin:18px 0 0"><b>1日ファスティングの流れ</b></p>
-  <div class="flow">
-    <div class="step"><svg class="ic-md"><use href="#ic-rice"/></svg><b>前日</b>減食で<br>準備する</div>
-    <div class="arrow">▶</div>
-    <div class="step main"><svg class="ic-md"><use href="#ic-tea"/></svg><b>当日</b>水分をとって<br>胃腸を休める</div>
-    <div class="arrow">▶</div>
-    <div class="step"><svg class="ic-md"><use href="#ic-soup"/></svg><b>翌日</b>回復食で<br>やさしく戻す</div>
-  </div>
-  <p class="center small">いきなり何日もやる必要はありません。まずは1日だけ。<br>次のページから、ひとつずつご紹介します。</p>
-</section>
-
-<!-- 4ページ目：前日 -->
-<section class="sheet">
-  <span class="pageno">4 / 8</span>
-  <svg class="corner"><use href="#ic-rice"/></svg>
-  <p class="kicker">身体を休ませて、明日の自分をラクにしよう</p>
-  <h2>1日ファスティング<br><span class="em">前日の準備</span></h2>
-  <p class="lead">身体を休ませるために、前日は「軽め」を意識しましょう。<br>無理なく整えることが、ファスティング成功の第一歩です。</p>
-
-  <h3>前日に意識すること</h3>
-  <div class="points">
-    <div class="point"><span class="num">1</span><div><b>量を減らす（減食）</b><span>いつもより量を控えめに。朝は液体のものにして、胃腸をならしていきましょう。</span></div><svg class="pic"><use href="#ic-rice"/></svg></div>
-    <div class="point"><span class="num">2</span><div><b>水をしっかり飲む</b><span>1.5Lを目安に、こまめに水分をとりましょう。</span></div><svg class="pic"><use href="#ic-water"/></svg></div>
-    <div class="point"><span class="num">3</span><div><b>植物性たんぱく質を意識してとる</b><span>朝と夜はソイプロテインを。ほかに豆腐・豆乳・納豆など。</span></div><svg class="pic"><use href="#ic-tofu"/></svg></div>
-  </div>
-
-  <h3>食事の例</h3>
-  <div class="meals">
-    <div class="meal"><svg class="ic-md"><use href="#ic-sunrise"/></svg><span class="when">朝（液体）</span>ソイプロテイン<br>具なし味噌汁</div>
-    <div class="meal"><svg class="ic-md"><use href="#ic-sun"/></svg><span class="when">昼</span>野菜スープ<br>小さめのおにぎり</div>
-    <div class="meal"><svg class="ic-md"><use href="#ic-moon"/></svg><span class="when">夜</span>ソイプロテイン<br>温野菜・豆腐・味噌汁</div>
-  </div>
-
-  <div class="note-box"><b>酵素ドリンクが手に入る方へ</b><br>準備の日・当日・回復の日に取り入れるのもおすすめです。なくても大丈夫です。</div>
-
-  <h3>控えたいもの</h3>
-  <div class="avoid"><span>アルコール</span><span>カフェイン（コーヒー・紅茶など）</span><span>揚げ物・食べすぎ</span></div>
-
-  <div class="box">
-    <p class="center"><b>完璧にやろうとしなくて大丈夫！</b><br>「身体を休ませる意識」を持つことが、ファスティング成功の第一歩です。</p>
-  </div>
-</section>
-
-<!-- 5ページ目：当日 -->
-<section class="sheet">
-  <span class="pageno">5 / 8</span>
-  <svg class="corner"><use href="#ic-tea"/></svg>
-  <p class="kicker">無理なく、自分をいたわる1日にしよう</p>
-  <h2>1日ファスティング<br><span class="em">当日の過ごし方</span></h2>
-  <p class="lead">水分をしっかりとりながら、リラックスして過ごすことがポイントです。<br>がんばりすぎず、自分のペースでOK！</p>
-
-  <div class="timeline">
-    <div class="tl"><svg class="pic"><use href="#ic-sunrise"/></svg><span class="time">起きたら　6:00〜</span><b>身体を目覚めさせる</b>
-      <ul><li>白湯をコップ1杯飲む</li><li>軽いストレッチや深呼吸</li></ul>
-      <span class="tip">1日の始まりは「温める」「ゆるめる」がカギです。</span></div>
-    <div class="tl"><svg class="pic"><use href="#ic-tea"/></svg><span class="time">朝　7:00〜12:00</span><b>水分補給をしっかりと</b>
-      <ul><li>デトックスウォーターやハーブティー</li><li>お腹がすいたら、白湯やお出汁、具なしスープを</li></ul>
-      <span class="tip">空腹は自然なサイン。無理せず、温かい飲み物で満たしてあげましょう。</span></div>
-    <div class="tl"><svg class="pic"><use href="#ic-leaf"/></svg><span class="time">昼　12:00〜18:00</span><b>ゆるく過ごして、身体を動かす</b>
-      <ul><li>野菜スムージーや甘酒を少しとってもOK</li><li>散歩やヨガなど、軽い運動で血のめぐりをよくする</li><li>水は1〜2時間おきにコップ1杯</li></ul></div>
-    <div class="tl"><svg class="pic"><use href="#ic-soup"/></svg><span class="time">夕方　18:00〜22:00</span><b>リラックスタイム</b>
-      <ul><li>具なしの野菜スープや味噌汁を少し</li><li>生姜を入れると身体が温まります</li><li>アロマバスや瞑想で心を落ち着ける</li></ul></div>
-    <div class="tl"><svg class="pic"><use href="#ic-moon"/></svg><span class="time">寝る前　22:00〜</span><b>しっかり休んで回復をうながす</b>
-      <ul><li>温かいハーブティーを飲む</li><li>ストレッチや深呼吸でリラックス</li><li>早めに寝て、身体を休める</li></ul>
-      <span class="tip">眠っているあいだに、身体のリセットが進みます。</span></div>
-  </div>
-
-  <div class="box">
-    <p class="center"><b>完璧を目指さなくて大丈夫！</b><br>つらくなったら、温かい飲み物を飲んで、無理せず調整してくださいね。</p>
-  </div>
-</section>
-
-<!-- 6ページ目：翌日 -->
-<section class="sheet">
-  <span class="pageno">6 / 8</span>
-  <svg class="corner"><use href="#ic-soup"/></svg>
-  <p class="kicker">リセットした身体を、やさしく起こしましょう</p>
-  <h2>1日ファスティング<br><span class="em">翌日の回復食と注意点</span></h2>
-  <p class="lead">いきなり重い食事をとると、胃腸に負担がかかります。<br>やさしい回復食で、内側から整えていきましょう。</p>
-
-  <h3>回復食のポイント</h3>
-  <div class="points">
-    <div class="point"><span class="num">1</span><div><b>量を減らす（減食）</b><span>朝は液体のものから。いきなり元の量に戻さず、少しずつ。</span></div></div>
-    <div class="point"><span class="num">2</span><div><b>よく噛んで、ゆっくり食べる</b></div></div>
-    <div class="point"><span class="num">3</span><div><b>朝と夜はソイプロテインを</b><span>胃腸にやさしく、たんぱく質をとれます。</span></div></div>
-  </div>
-
-  <h3>回復食の例</h3>
-  <div class="meals">
-    <div class="meal"><svg class="ic-md"><use href="#ic-sunrise"/></svg><span class="when">朝（液体）</span>ソイプロテイン<br>具なし味噌汁や重湯</div>
-    <div class="meal"><svg class="ic-md"><use href="#ic-sun"/></svg><span class="when">昼</span>お粥<br>具の少ない野菜スープ</div>
-    <div class="meal"><svg class="ic-md"><use href="#ic-moon"/></svg><span class="when">夜</span>ソイプロテイン<br>豆腐や野菜の味噌汁<br>少なめのごはん</div>
-  </div>
-
-  <h3>注意すること</h3>
-  <div class="cautions">
-    <div class="caution"><b>体調が悪くなったら</b>無理せずファスティングをやめて、医師に相談しましょう。</div>
-    <div class="caution"><b>妊娠中・授乳中・持病のある方</b>ファスティングを行う前に、必ず医師に相談してください。</div>
-    <div class="caution"><b>空腹感が強いとき</b>無理せず、温かいスープやお粥など軽い食事をとり、体調を一番に考えましょう。</div>
-    <div class="caution"><b>水分補給は忘れずに</b>引き続き、こまめに水や白湯、ハーブティーをとりましょう。</div>
-  </div>
-</section>
-
-<!-- 7ページ目：記録表 -->
-<section class="sheet" id="record">
-  <span class="pageno">7 / 8</span>
-  <svg class="corner"><use href="#ic-note"/></svg>
-  <p class="kicker">やってみたら、どう変わった？</p>
-  <h2>やる前・やった後<br><span class="em">チェック表</span></h2>
-  <p class="lead">自分の変化を書いてみましょう。<br>変わったことが目に見えると、続けたくなります。</p>
-  <p class="center small screen-only">スマホのこのページに、そのまま書き込めます（印刷は不要です）。</p>
-
-  <table class="record">
-    <thead><tr><th></th><th>やる前の日</th><th>やった次の日</th></tr></thead>
-    <tbody>
-      <tr><td>体重（kg）</td><td><input data-k="w1" inputmode="decimal"></td><td><input data-k="w2" inputmode="decimal"></td></tr>
-      <tr><td>朝起きたときの身体の軽さ</td><td><input data-k="a1" inputmode="numeric"></td><td><input data-k="a2" inputmode="numeric"></td></tr>
-      <tr><td>顔や脚のむくみ</td><td><input data-k="b1" inputmode="numeric"></td><td><input data-k="b2" inputmode="numeric"></td></tr>
-      <tr><td>お腹の調子</td><td><input data-k="c1" inputmode="numeric"></td><td><input data-k="c2" inputmode="numeric"></td></tr>
-      <tr><td>肌の調子</td><td><input data-k="d1" inputmode="numeric"></td><td><input data-k="d2" inputmode="numeric"></td></tr>
-      <tr><td>気分</td><td><input data-k="e1" inputmode="numeric"></td><td><input data-k="e2" inputmode="numeric"></td></tr>
-      <tr><td>よく眠れた？</td><td><input data-k="f1" inputmode="numeric"></td><td><input data-k="f2" inputmode="numeric"></td></tr>
-    </tbody>
-  </table>
-  <p class="scale">体重のほかは 1〜5 で書いてください（5がいちばん良い）</p>
-
-  <h3>気づいたこと・感じたこと</h3>
-  <textarea data-k="memo" placeholder="味噌汁がおいしかった、朝すっきり起きられた、など"></textarea>
-  <p class="saved">書いた内容は、このスマホの中にだけ残ります（ほかの人には見えません）</p>
-
-  <div class="box">
-    <p class="center">書いたら、ぜひLINEで感想を送ってください。<br>ひとりずつお返事します。</p>
-  </div>
-  <a class="btn line" href="https://line.me/R/oaMessage/@689jvflb/">LINEで感想を送る</a>
-</section>
-
-<!-- 8ページ目：次の一歩 -->
-<section class="sheet">
-  <span class="pageno">8 / 8</span>
-  <svg class="corner"><use href="#ic-heart"/></svg>
-  <p class="kicker">ひとりでやるのは、ちょっと怖い</p>
-  <h2>そんなあなたへ<br><span class="em">一緒にやりませんか？</span></h2>
-  <p class="worry">このガイドを読んでも、<q>ひとりでできる自信がない</q><q>食べないのは、やっぱり怖い</q>そう感じた方もいると思います。<br>それで大丈夫です。</p>
 
   <div class="program">
     <svg class="ic-lg"><use href="#ic-people"/></svg>
     <div class="title"><b>1日ファスティング講座を<br>やっています</b></div>
-    <p class="center" style="margin-top:12px">1日ファスティングのやり方や、よくある不安について、<br>オンラインでお話ししています。</p>
+    <p class="center" style="margin-top:12px">1日ファスティングのやり方や、よくある不安について、<br>オンラインでお話ししています。<br>ひとりでやるのは不安、という方もどうぞ。</p>
     <p class="center">興味のある方は、LINEで <span class="keyword">1日ファスティング</span> と送ってください</p>
     <a class="btn line" href="https://line.me/R/oaMessage/@689jvflb/?1%E6%97%A5%E3%83%95%E3%82%A1%E3%82%B9%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0">LINEで「1日ファスティング」と送る</a>
   </div>
-
-  <h3><svg class="ic"><use href="#ic-chat"/></svg>自分の身体のこと、相談してみたい方へ</h3>
-  <p>無料の個別相談（30分・Zoom）を受け付けています。<br>LINEで <span class="keyword">相談</span> と送ってください。</p>
 
   <div class="words">
     <p>身体は食べたものでつくられる。</p>
     <p>心は聞いた言葉でつくられる。</p>
     <p>未来は話した言葉でつくられる。</p>
   </div>
-  <p class="center">このガイドが、あなたの心と身体を<br>大切にするきっかけになりますように。</p>
   <div class="author">
     <img src="profile.jpg" alt="やすむらひろみ">
     <div class="name"><b>やすむらひろみ</b><br><span>体質改善コーチ・ファスティング講師</span></div>
   </div>
-  <svg class="sprig flip" style="margin-top:14px"><use href="#ic-sprig"/></svg>
 </section>
 
 </main>
@@ -738,16 +611,28 @@
   var countEl = document.getElementById("checkCount");
   var tiers = document.querySelectorAll(".tier");
   var sendBtn = document.getElementById("sendResult");
+  var rType = document.getElementById("rType");
+  var rMsg = document.getElementById("rMsg");
   function updateCount() {
     var n = 0;
     boxes.forEach(function (b) { if (b.checked) n++; });
     countEl.textContent = n;
-    var any = false;
-    boxes.forEach(function (b) { if (b.checked) any = true; });
+    var any = n > 0;
+    var hit = null;
     tiers.forEach(function (t) {
       var on = any && n >= +t.dataset.min && n <= +t.dataset.max;
       t.classList.toggle("active", on);
+      if (on) hit = t;
     });
+    if (hit) {
+      rType.textContent = "あなたは「" + hit.dataset.type + "」";
+      rType.classList.remove("empty");
+      rMsg.textContent = hit.querySelector(".msg").textContent;
+    } else {
+      rType.textContent = "☑をつけると、ここに結果が出ます";
+      rType.classList.add("empty");
+      rMsg.textContent = "";
+    }
     sendBtn.href = "https://line.me/R/oaMessage/@689jvflb/?" + encodeURIComponent("チェックリストの結果は " + n + "個でした");
   }
 
